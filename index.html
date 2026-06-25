@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Погода</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-top">
+          <div class="lang-switch" role="group" aria-label="Выбор языка">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          </div>
+        </div>
+
+        <div class="logo-cloud" aria-hidden="true">
+          <svg viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cloud-gradient" x1="20" y1="10" x2="100" y2="62">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+              <filter id="cloud-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M88 52H28c-8.8 0-16-7.2-16-16 0-7.5 5.2-13.8 12.2-15.5C26.8 10.2 35.8 4 46 4c9.2 0 17.2 5.4 20.8 13.2 2-.6 4.1-.9 6.2-.9 12.4 0 22.5 10.1 22.5 22.5 0 .8-.1 1.6-.2 2.4 6.2 2.4 10.7 8.4 10.7 15.3 0 9.1-7.4 16.5-16.5 16.5H88Z"
+              fill="url(#cloud-gradient)"
+              filter="url(#cloud-glow)"
+            />
+          </svg>
+        </div>
+
+        <h1 data-i18n="title">Погода</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Найдите любой город и узнайте текущую погоду
+        </p>
+      </header>
+
+      <form class="search-form" id="search-form">
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          data-i18n-placeholder="placeholder"
+          placeholder="Введите название города..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="search-btn" id="search-btn" data-i18n="search">
+          Найти
+        </button>
+      </form>
+
+      <div class="status" id="status" hidden></div>
+
+      <main class="weather-card" id="weather-card" hidden>
+        <div class="weather-header">
+          <div>
+            <h2 class="city-name" id="city-name"></h2>
+            <p class="country" id="country"></p>
+          </div>
+          <div class="weather-icon" id="weather-icon" aria-hidden="true"></div>
+        </div>
+
+        <p class="temperature" id="temperature"></p>
+        <p class="description" id="description"></p>
+
+        <ul class="details">
+          <li>
+            <span class="detail-label" data-i18n="humidity">Влажность</span>
+            <span class="detail-value" id="humidity"></span>
+          </li>
+          <li>
+            <span class="detail-label" data-i18n="wind">Ветер</span>
+            <span class="detail-value" id="wind"></span>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
